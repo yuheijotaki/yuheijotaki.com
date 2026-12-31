@@ -79,7 +79,7 @@ IMPORTANT:
 
 ## プロジェクト概要
 
-Astro で構築し、Vercel にデプロイしている個人ブログサイト（yuheijotaki.com）。コンテンツは日本語。Node バージョンは `.node-version` で固定（現在 24.18.0）。
+Astro で構築し、Vercel にデプロイしている個人ブログサイト（yuheijotaki.com）。コンテンツは日本語。Node バージョンは `.node-version` で固定。
 
 ## コマンド
 

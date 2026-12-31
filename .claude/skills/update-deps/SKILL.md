@@ -162,7 +162,7 @@ npm view 'glob@^13' version --json | jq -r 'if type=="array" then .[-1] else . e
 順番に実行し、**失敗したら停止して原因をユーザーに報告**する。
 
 ```bash
-npm run lint      # ESLint + Stylelint + Prettier
+npm run lint      # oxlint + ESLint（.astro）+ Stylelint + oxfmt
 npm run build     # Astro build
 ```
 

@@ -86,9 +86,9 @@ Astro で構築し、Vercel にデプロイしている個人ブログサイト�
 - **開発サーバー:** `npm run dev`（localhost:4321 で起動。`npm run start` はエイリアス）
 - **ビルド:** `npm run build`
 - **本番相当サーブ:** `npm run serve`（build → `.vercel/output/static` を 4321 で静的サーブ。`@astrojs/vercel` アダプタは `astro preview` 非対応のため、この形を取る）
-- **リント一括実行:** `npm run lint`（`lint:ts` → `lint:style` → `lint:prettier` を順次実行）
-- **個別 lint:** `npm run lint:ts` / `npm run lint:style` / `npm run lint:prettier`
-- **自動修正:** `npm run fix`（または `fix:ts` / `fix:style` / `fix:prettier`）
+- **リント一括実行:** `npm run lint`（`lint:js` → `lint:astro` → `lint:style` → `lint:format` を順次実行）
+- **個別 lint:** `npm run lint:js`（oxlint）/ `npm run lint:astro`（ESLint、`.astro` のみ）/ `npm run lint:style`（Stylelint）/ `npm run lint:format`（oxfmt `--check`）
+- **自動修正:** `npm run fix`（または `fix:js` / `fix:astro` / `fix:style` / `fix:format`）
 
 ## アーキテクチャ
 
@@ -141,7 +141,8 @@ Astro で構築し、Vercel にデプロイしている個人ブログサイト�
 ### 主要な規約
 
 - コンポーネントは `.astro` ファイルを使用。React（`.tsx`）は OG 画像コンポーネント（`src/components/OgImage.tsx`）のみ
-- ESLint に `jsx-a11y` ルールを含めてアクセシビリティを担保
+- lint は oxlint（`.oxlintrc.json`）、フォーマットは oxfmt（`.oxfmtrc.json`）。Prettier は使わない
+- ESLint は `.astro` 専用に残している（`eslint.config.mjs`）。oxlint は `.astro` のテンプレート部分を検査できないため、`eslint-plugin-astro` の `jsx-a11y` ルールでアクセシビリティを担保する
 - Astro の prefetch を `hover` 戦略で使用
 
 ## CI / GitHub Actions

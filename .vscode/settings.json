@@ -1,15 +1,15 @@
 {
-  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.defaultFormatter": "oxc.oxc-vscode",
   "editor.formatOnSave": true,
   "editor.codeActionsOnSave": {
+    "source.fixAll.oxc": "explicit",
     "source.fixAll.eslint": "explicit",
     "source.fixAll.stylelint": "explicit"
   },
   "typescript.tsdk": "node_modules/typescript/lib",
-  "prettier.configPath": ".prettierrc.json",
   "files.insertFinalNewline": true,
   "stylelint.validate": ["css", "scss", "astro"],
-  "eslint.validate": ["javascript", "javascriptreact", "astro", "typescript", "typescriptreact"],
+  "eslint.validate": ["astro"],
   "github.copilot.chat.localeOverride": "en",
   "[mdx]": {
     // "editor.formatOnSave": false,

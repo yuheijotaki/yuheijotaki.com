@@ -12,23 +12,29 @@ import LayoutDemo from '@/layouts/LayoutDemo.astro';
         <div class="header-wrapper">
           <div class="header">ヘッダー（スクロールで変化）</div>
         </div>
-        {Array.from({ length: 20 }, (_, i) => <p>コンテンツ {i + 1}</p>)}
+        {Array.from({ length: 20 }, (_, i) => (
+          <p>コンテンツ {i + 1}</p>
+        ))}
       </div>
     </div>
 
     <h2>2. snapped - スナップ時の強調</h2>
     <div class="section">
       <div class="demo2">
-        {Array.from({ length: 8 }, (_, i) => <div class="card-wrapper">
-          <div class="card">カード {i + 1}</div>
-        </div>)}
+        {Array.from({ length: 8 }, (_, i) => (
+          <div class="card-wrapper">
+            <div class="card">カード {i + 1}</div>
+          </div>
+        ))}
       </div>
     </div>
 
     <h2>3. scrollable - スクロール可能表示</h2>
     <div class="section">
       <div class="demo3">
-        {Array.from({ length: 15 }, (_, i) => <p>行 {i + 1}</p>)}
+        {Array.from({ length: 15 }, (_, i) => (
+          <p>行 {i + 1}</p>
+        ))}
         <div class="indicator">スクロール可能</div>
       </div>
     </div>

@@ -17,8 +17,7 @@ import CodeBlock from './CodeBlock.astro';
         value="220"
         aria-valuemin="0"
         aria-valuemax="360"
-        aria-valuenow="220"
-      />
+        aria-valuenow="220" />
       <output id="hue-value">220°</output>
     </div>
     <div class="control">
@@ -31,8 +30,7 @@ import CodeBlock from './CodeBlock.astro';
         value="75"
         aria-valuemin="20"
         aria-valuemax="100"
-        aria-valuenow="75"
-      />
+        aria-valuenow="75" />
       <output id="sat-value">75%</output>
     </div>
   </div>
@@ -40,21 +38,22 @@ import CodeBlock from './CodeBlock.astro';
   <div class="palette" id="palette-row" role="list" aria-label="カラーパレット">
     {[95, 85, 75, 65, 50, 35, 25, 15, 5].map((mix, i) => {
       const label = i === 4 ? '500' : `${(i + 1) * 100}`;
-      return <div
-        class="palette-chip"
-        style={`--_mix: ${mix}%;`}
-        data-mix={mix}
-        role="listitem"
-        aria-label={`${label}`}>
-        <span class="chip-label">{label}</span>
-      </div>;
+      return (
+        <div
+          class="palette-chip"
+          style={`--_mix: ${mix}%;`}
+          data-mix={mix}
+          role="listitem"
+          aria-label={`${label}`}>
+          <span class="chip-label">{label}</span>
+        </div>
+      );
     })}
   </div>
 
   <CodeBlock
     id="palette-code"
-    code={`--base: hsl(220 75% 50%);\n--100: color-mix(in srgb, var(--base) 95%, white);\n--500: var(--base);\n--900: color-mix(in srgb, var(--base) 5%, black);`}
-  />
+    code={`--base: hsl(220 75% 50%);\n--100: color-mix(in srgb, var(--base) 95%, white);\n--500: var(--base);\n--900: color-mix(in srgb, var(--base) 5%, black);`} />
 </section>
 
 <script>

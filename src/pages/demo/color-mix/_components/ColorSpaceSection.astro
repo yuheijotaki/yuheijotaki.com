@@ -16,20 +16,21 @@ import CodeBlock from './CodeBlock.astro';
   </div>
 
   <div class="cs-grid" id="cs-grid">
-    {['srgb', 'srgb-linear', 'oklch', 'hsl'].map((space) => <div class="cs-row" data-space={space}>
-      <span class="cs-label">{space}</span>
-      <div class="cs-steps">
-        {[0, 12.5, 25, 37.5, 50, 62.5, 75, 87.5, 100].map((pct) => (
-          <div class="cs-step" data-pct={pct} />
-        ))}
+    {['srgb', 'srgb-linear', 'oklch', 'hsl'].map((space) => (
+      <div class="cs-row" data-space={space}>
+        <span class="cs-label">{space}</span>
+        <div class="cs-steps">
+          {[0, 12.5, 25, 37.5, 50, 62.5, 75, 87.5, 100].map((pct) => (
+            <div class="cs-step" data-pct={pct} />
+          ))}
+        </div>
       </div>
-    </div>)}
+    ))}
   </div>
 
   <CodeBlock
     id="cs-code"
-    code={`color-mix(in srgb, #2563eb 50%, #f43f5e)\ncolor-mix(in oklch, #2563eb 50%, #f43f5e)`}
-  />
+    code={`color-mix(in srgb, #2563eb 50%, #f43f5e)\ncolor-mix(in oklch, #2563eb 50%, #f43f5e)`} />
 </section>
 
 <script>

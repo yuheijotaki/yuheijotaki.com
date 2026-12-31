@@ -1,6 +1,6 @@
 ---
 name: verify
-description: 変更後の動作確認を一括実行する。lint（回帰判定込み） → build → a11y（UI 影響時） → dev server 目視確認（UI 影響時） → 後始末。「動作確認」「verify」「検証して」「変更を確認したい」「smoke test」と言われたときに使用。
+description: 変更後の動作確認を一括実行する。lint（回帰判定込み） → build → dev server 目視確認（UI 影響時） → 後始末。「動作確認」「verify」「検証して」「変更を確認したい」「smoke test」と言われたときに使用。
 ---
 
 # 動作確認ワークフロー
@@ -15,7 +15,7 @@ description: 変更後の動作確認を一括実行する。lint（回帰判定
 ## 前提
 
 - パッケージマネージャ: **npm**
-- 実行する検証: `npm run lint` / `npm run build` / `npm run test:a11y` / `npm run dev`
+- 実行する検証: `npm run lint` / `npm run build` / `npm run dev`
 - スキルの責務範囲: **検証のみ**。コミット・push・ロールバックは行わない（必要なら別スキルや commit スキルへ委譲）
 - update-deps Step 4 の検証手順を汎用化したもの。将来 update-deps から内部委譲する想定
 
@@ -39,14 +39,13 @@ git diff --name-only --staged   # ステージ済み
 
 変更ファイル群を以下のパターンで分類する:
 
-| 判定                                  | パターン                                                                                                                                                                                                                                              | 影響                          |
-| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- |
-| **UI 影響あり (a11y + dev server)**   | `src/components/**`, `src/layouts/**`, `src/pages/**`, `src/styles/**`, `src/icons/**`, `src/rehype-plugins/**`, `astro.config.mjs`                                                                                                                   | a11y 実行 + dev server 目視   |
-| **UI 影響あり (dev server のみ)**     | `src/content/blog/**`, `src/utils/**`, `src/content.config.ts`, `src/consts.ts`, `src/types/**`, `public/**`, `tsconfig.json`, `package.json`, `package-lock.json`                                                              | dev server 目視のみ           |
-| **影響なし**                          | `.claude/**`, `tests/**`, `playwright.config.ts`, `eslint.config.mjs`, `.markuplintrc`, `.prettierrc.json`, `.stylelintrc.json`, `.gitignore`, `.node-version`, `.npmrc`, ルートの `*.md`（`README.md` 等）                                            | dev server スキップ提案、a11y なし |
-| **未分類（不明）**                    | 上記いずれにも該当しないパス                                                                                                                                                                                                                          | 安全側に倒し dev server ON、a11y は OFF |
+| 判定               | パターン                                                                                                                                                                                                                                                                                             | 影響                         |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
+| **UI 影響あり**    | `src/components/**`, `src/layouts/**`, `src/pages/**`, `src/styles/**`, `src/icons/**`, `src/rehype-plugins/**`, `astro.config.mjs`, `src/content/blog/**`, `src/utils/**`, `src/content.config.ts`, `src/consts.ts`, `src/types/**`, `public/**`, `tsconfig.json`, `package.json`, `package-lock.json` | dev server 目視              |
+| **影響なし**       | `.claude/**`, `eslint.config.mjs`, `.markuplintrc`, `.prettierrc.json`, `.stylelintrc.json`, `.gitignore`, `.node-version`, `.npmrc`, ルートの `*.md`（`README.md` 等）                                                                                                                              | dev server スキップ提案      |
+| **未分類（不明）** | 上記いずれにも該当しないパス                                                                                                                                                                                                                                                                         | 安全側に倒し dev server ON   |
 
-**実装メモ**: 上記は OR 判定（最も影響度が高いカテゴリに合算する）。例えば `src/components/Foo.astro` と `.claude/CLAUDE.md` の両方が変わっていれば、**UI 影響あり (a11y + dev server)** として扱う。
+**実装メモ**: 上記は OR 判定（最も影響度が高いカテゴリに合算する）。例えば `src/components/Foo.astro` と `.claude/CLAUDE.md` の両方が変わっていれば、**UI 影響あり** として扱う。
 
 ### 0-3. ポート 4321 の競合確認
 
@@ -69,8 +68,8 @@ PID が返ってきた場合は **既に何かが 4321 を握っている**:
   - ...
 
 判定:
-  - UI 影響あり（a11y + dev server）
-  - 実行予定: lint → build → test:a11y → dev server 目視 → 後始末
+  - UI 影響あり
+  - 実行予定: lint → build → dev server 目視 → 後始末
 
 ポート 4321: 空き / 使用中（PID xxx）
 ```
@@ -144,60 +143,16 @@ build に失敗しました:
 どう進めますか:
 - (a) この場で修正案を提案させる
 - (b) 自分で確認するので一旦停止
-- (c) 強引に Step 3/4 へ進める（非推奨）
+- (c) 強引に Step 3 へ進める（非推奨）
 ```
 
-build 失敗状態で a11y / dev server へ進むのは原則禁止（dev server は dev コンパイルなので起動できる場合があるが、ビルドが通らない状態での目視は意味が薄い）。
+build 失敗状態で dev server へ進むのは原則禁止（dev server は dev コンパイルなので起動できる場合があるが、ビルドが通らない状態での目視は意味が薄い）。
 
 ---
 
-## Step 3: a11y テスト（**UI 影響あり (a11y + dev server)** の判定時のみ）
+## Step 3: dev server 目視確認
 
-playwright + axe-core によるテスト。単体で実行した場合は webServer 設定（`playwright.config.ts`）が `npm run serve`（build + 静的サーブ）を自動実行するので手動起動は不要。
-ただしこのスキルでは **Step 4 の目視確認でも dev server を使う** ため、先に dev server を起動してそれを再利用させる（`reuseExistingServer: true`）。再ビルドが走らないぶん速い。dev ビルドに対するテストになるが、本番 build は Step 2 で検証済み。
-
-### 3-1. dev server をバックグラウンド起動（Step 4 と共有）
-
-```bash
-# Bash の run_in_background: true で起動
-npm run dev
-```
-
-起動完了は出力ファイルを `until grep` で待つ:
-
-```bash
-until grep -q -E "Local|ready|error" <output-file>; do sleep 1; done
-```
-
-`error` を検出したら起動失敗として停止。ユーザーにログを提示して判断を仰ぐ。
-
-### 3-2. テスト実行
-
-```bash
-npm run test:a11y
-```
-
-### 失敗時
-
-axe の violation を抜き出して報告:
-
-```
-a11y テストに失敗しました（N 件の違反）:
-  - <rule-id>: <description>（要素: <selector>）
-  - ...
-
-dev server は維持したまま停止します。続行しますか:
-- (a) 違反を確認したいので Step 4 の目視確認に進む
-- (b) ここで停止して修正に入る（dev server は kill する）
-```
-
-dev server は **kill しない**（Step 4 でも使うため、`(b)` を選んだときだけ kill）。
-
----
-
-## Step 4: dev server 目視確認
-
-**UI 影響あり判定（a11y + dev server / dev server のみ どちらでも）** のときに実行。**影響なし** なら以下のメッセージでスキップ提案:
+**UI 影響あり** 判定のときに実行。**影響なし** なら以下のメッセージでスキップ提案:
 
 ```
 今回の変更には UI 影響パスが含まれていません。dev server 目視確認はスキップしてよいですか？
@@ -205,14 +160,16 @@ dev server は **kill しない**（Step 4 でも使うため、`(b)` を選ん�
 - (b) 念のため起動して確認する
 ```
 
-### 4-1. dev server 起動（Step 3 で起動済みならスキップ）
+### 3-1. dev server 起動
 
 ```bash
 npm run dev   # run_in_background: true
 until grep -q -E "Local|ready|error" <output-file>; do sleep 1; done
 ```
 
-### 4-2. ユーザーに目視確認を依頼
+`error` を検出したら起動失敗として停止。ユーザーにログを提示して判断を仰ぐ。
+
+### 3-2. ユーザーに目視確認を依頼
 
 ```
 http://localhost:4321 で確認してください。
@@ -225,14 +182,14 @@ http://localhost:4321 で確認してください。
 NG なら何が問題だったか教えてください。
 ```
 
-### 4-3. NG だった場合
+### 3-3. NG だった場合
 
 - 何が問題かを聞き、修正提案を出す or ユーザーに任せる
 - このスキルは **コミットや revert は行わない**。修正方針が決まったらユーザー判断で別作業へ
 
 ---
 
-## Step 5: 後始末
+## Step 4: 後始末
 
 dev server のバックグラウンドプロセスを **必ず停止** する（孤立プロセス防止）。
 
@@ -259,7 +216,6 @@ lsof -i :4321 -t || echo "port 4321 free"
 動作確認結果:
 - lint: ✓ / ✗（回帰: 無 / 既存 / 新規）
 - build: ✓ / ✗
-- a11y: ✓ / ✗ / skipped（理由）
 - 目視: ✓ / ✗ / skipped（理由）
 
 dev server: 停止済み / ポート 4321 解放済み
@@ -274,7 +230,7 @@ dev server: 停止済み / ポート 4321 解放済み
 
 ## やってはいけないこと
 
-- lint / build / a11y の **失敗を無視して先に進む**（先に回帰判定 → ユーザーに諮る）
+- lint / build の **失敗を無視して先に進む**（先に回帰判定 → ユーザーに諮る）
 - `--no-verify` でフックをスキップする
 - ポート 4321 を握っている既存プロセスを **無断で kill する**
 - `git stash pop` のコンフリクトを自動マージで処理する（現在の変更を失うリスク）

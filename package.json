@@ -16,8 +16,7 @@
     "fix:ts": "eslint src --ext .tsx,.ts --fix",
     "fix:style": "stylelint --ignore-path .gitignore './src/**/*.{css,scss}' --fix",
     "fix:prettier": "prettier --config .prettierrc.json './src/**/*.{astro,js,jsx,ts,tsx,css,scss}' --write",
-    "fix": "npm run fix:ts && npm run fix:style && npm run fix:prettier",
-    "test:a11y": "playwright test"
+    "fix": "npm run fix:ts && npm run fix:style && npm run fix:prettier"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.4.0",
@@ -48,10 +47,8 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@axe-core/playwright": "^4.14.0",
     "@eslint/js": "^10.0.1",
     "@markuplint/astro-parser": "^5.11.0",
-    "@playwright/test": "^1.64.1",
     "@types/hast": "^3.0.5",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",

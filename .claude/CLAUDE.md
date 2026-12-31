@@ -89,7 +89,6 @@ Astro で構築し、Vercel にデプロイしている個人ブログサイト�
 - **リント一括実行:** `npm run lint`（`lint:ts` → `lint:style` → `lint:prettier` を順次実行）
 - **個別 lint:** `npm run lint:ts` / `npm run lint:style` / `npm run lint:prettier`
 - **自動修正:** `npm run fix`（または `fix:ts` / `fix:style` / `fix:prettier`）
-- **a11y テスト:** `npm run test:a11y`（Playwright + axe-core。webServer が `npm run serve` を自動実行するので手動起動は不要。ポート 4321 に dev server が起動済みならそれを再利用する）
 
 ## アーキテクチャ
 
@@ -147,7 +146,7 @@ Astro で構築し、Vercel にデプロイしている個人ブログサイト�
 
 ## CI / GitHub Actions
 
-GitHub Actions は使っていない（2026-10 に Claude Code Action 連携と Renovate を廃止）。lint / build / a11y の検証はローカルで行う（`.claude/skills/verify/SKILL.md`）。
+GitHub Actions は使っていない（2026-10 に Claude Code Action 連携と Renovate を廃止）。lint / build の検証はローカルで行う（`.claude/skills/verify/SKILL.md`）。
 
 ### 依存パッケージの更新
 

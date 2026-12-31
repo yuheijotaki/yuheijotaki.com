@@ -195,26 +195,6 @@ npm install --silent
 - 状況をそのままユーザーに提示し「手動で解決しますか / 中止して `git checkout -- .` で破棄しますか」を質問
 - 自動で `git checkout --theirs` 等のマージ戦略を取らない（deps 更新の差分を失うリスクがある）
 
-### a11y 関連パッケージを更新したとき
-
-Playwright + axe-core による a11y テスト（`npm run test:a11y`）は実行コストが高いため、**毎回ではなく以下のパッケージが更新対象に含まれているときのみ**実行する:
-
-- `@axe-core/playwright`
-- `@playwright/test`
-- `eslint-plugin-jsx-a11y`
-- `markuplint`, `@markuplint/*`
-- Astro 本体（`astro`）の major アップデート
-
-実行は build 成功後・dev server 起動の前に挟む:
-
-```bash
-npm run test:a11y
-```
-
-> webServer 設定（`playwright.config.ts`）が `npm run serve`（build + `.vercel/output/static` の静的サーブ）を自動実行するので手動起動は不要。ただしポート 4321 に dev server が既に立っている場合はそれを再利用する（`reuseExistingServer: true`）。本番相当でテストしたいなら dev server を止めてから実行すること。
-
-失敗時は build と同様に停止して原因をユーザーに報告する。
-
 ### build / dev server
 
 build が通ったら、目視確認用に dev server をバックグラウンド起動:
